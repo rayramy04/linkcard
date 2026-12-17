@@ -3,7 +3,7 @@ export default {
     name: "Ray",
     title: "Student at Monash University Malaysia",
     bio: "Studying Computer Science and Data Science in Malaysia 🇲🇾",
-    avatar: "./assets/avatar.jpg"
+    avatar: "https://rayrepo.com/assets/profile.jpg"
   },
   
   links: [
