@@ -8,6 +8,7 @@ import ShareManager from './share.js';
 class LinkPageApp {
   constructor() {
     this.config = config;
+    this.shareManager = new ShareManager(config);
   }
 
   /**
@@ -67,7 +68,30 @@ class LinkPageApp {
         </div>
       `;
 
-      linksEl.appendChild(linkEl);
+      if (linkEl.protocol === 'mailto:') {
+        const email = linkEl.pathname;
+        linkEl.removeAttribute('target');
+        linkEl.className = 'email-link';
+        const address = document.createElement('div');
+        address.className = 'description';
+        address.textContent = email;
+        linkEl.querySelector('.content').appendChild(address);
+
+        const copy = document.createElement('button');
+        copy.type = 'button';
+        copy.textContent = 'Copy';
+        copy.setAttribute('aria-label', 'Copy email address');
+        copy.addEventListener('click', () => {
+          this.shareManager.copyToClipboard(email, 'Email address copied!');
+        });
+
+        const card = document.createElement('div');
+        card.className = 'link-card email-card';
+        card.append(linkEl, copy);
+        linksEl.appendChild(card);
+      } else {
+        linksEl.appendChild(linkEl);
+      }
     });
   }
 
@@ -108,13 +132,7 @@ class LinkPageApp {
     this.renderLinks();
     this.renderAbout();
     this.loadIconify();
-    // Delay ShareManager init to ensure DOM is ready
-    setTimeout(() => this.initShareManager(), 100);
-  }
-
-  initShareManager() {
-    const shareManager = new ShareManager(this.config);
-    shareManager.init();
+    this.shareManager.init();
   }
 
   /**

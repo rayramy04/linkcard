@@ -78,11 +78,10 @@ export default class ShareManager {
     textArea.select();
 
     try {
-      document.execCommand('copy');
-      this.showToast(message);
+      this.showToast(document.execCommand('copy') ? message : 'Copy failed');
     } catch (error) {
       console.error('Fallback copy failed:', error);
-      this.showToast('Failed to copy link');
+      this.showToast('Copy failed');
     }
 
     document.body.removeChild(textArea);

@@ -239,6 +239,26 @@ main > * { border: none !important; margin: 0 !important; }
   color: var(--text-gray);
 }
 
+.email-link {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+.email-card button {
+  margin: 0;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.9rem;
+  color: #344054;
+  background: #f5f6f8;
+  border: 1px solid #d0d5dd;
+  border-radius: 8px;
+}
+
 /* Download link card styling */
 .link-card-download {
   border-left: 10px solid var(--download-red);
