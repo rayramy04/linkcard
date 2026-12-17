@@ -39,7 +39,7 @@ export default {
     },
     {
       name: "Portfolio",
-      url: "https://rayramy04.github.io/portfolio",
+      url: "https://rayrepo.com/",
       icon: "mdi:folder-star",
       color: "#FFA500"
     },
@@ -51,23 +51,23 @@ export default {
     },
     {
       name: "Contact",
-      url: "https://ray-globallife.com/contact",
+      url: "mailto:hello@rayrepo.com",
       icon: "mdi:email",
       color: "#EA4335"
     },
     {
       name: "Resume (日本語)",
-      url: "./assets/resume-ja.pdf",
+      url: "https://rayrepo.com/resume/resume-ja.pdf",
       icon: "mdi:download",
-      description: "履歴書をダウンロード",
+      description: "日本語の履歴書を開く",
       color: "#4CAF50",
       type: "download"
     },
     {
       name: "Resume (English)",
-      url: "./assets/resume-en.pdf",
+      url: "https://rayrepo.com/resume/resume-en.pdf",
       icon: "mdi:download",
-      description: "Download my resume in English",
+      description: "Open my English resume",
       color: "#FF6B6B",
       type: "download"
     }
