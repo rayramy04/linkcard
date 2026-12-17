@@ -135,6 +135,8 @@ main > * { border: none !important; margin: 0 !important; }
 .profile-section img {
   width: 150px;
   height: 150px;
+  object-fit: cover;
+  object-view-box: inset(1% 4% 7%);
   border-radius: 50%;
   margin: 0 auto 1.25rem;
   padding: 3px;
