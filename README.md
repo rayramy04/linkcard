@@ -89,7 +89,7 @@ export default {
 
 ### Resume PDFs
 
-Set each resume card’s `url` in `src/config.js` to a public PDF URL such as `https://rayrepo.com/resume/resume-en.pdf`. To bundle a PDF instead, put it in `src/assets/` and use a relative path such as `./assets/resume-en.pdf`. You can choose independently for each language.
+Set each language’s `url` in the Resume card’s `downloads` array in `src/config.js` to a public PDF URL such as `https://rayrepo.com/resume/resume-en.pdf`. To bundle a PDF instead, put it in `src/assets/` and use a relative path such as `./assets/resume-en.pdf`. You can choose independently for each language.
 
 ### Finding Icons
 

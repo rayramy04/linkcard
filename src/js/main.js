@@ -44,15 +44,11 @@ class LinkPageApp {
     linksEl.innerHTML = '';
     
     this.config.links.forEach(link => {
-      const linkEl = document.createElement('a');
-      linkEl.href = link.url;
-      linkEl.className = link.type === 'download' ? 'link-card link-card-download' : 'link-card';
-      linkEl.target = '_blank';
-      linkEl.rel = 'noopener noreferrer';
-
-      // Add download attribute for download type links
-      if (link.type === 'download') {
-        linkEl.setAttribute('download', '');
+      const grouped = link.downloads?.length > 0;
+      const linkEl = document.createElement(grouped ? 'div' : 'a');
+      linkEl.className = 'link-card';
+      if (grouped || link.type === 'download') {
+        linkEl.classList.add('link-card-download');
       }
 
       // Apply brand color to icon if specified
@@ -68,9 +64,24 @@ class LinkPageApp {
         </div>
       `;
 
+      if (grouped) {
+        const actions = document.createElement('div');
+        actions.className = 'download-actions';
+        for (const file of link.downloads) {
+          const option = document.createElement('a');
+          this.configureLink(option, file.url, true);
+          option.textContent = file.name;
+          option.setAttribute('aria-label', `${link.name} — ${file.name}`);
+          actions.appendChild(option);
+        }
+        linkEl.appendChild(actions);
+        linksEl.appendChild(linkEl);
+        return;
+      }
+
+      this.configureLink(linkEl, link.url, link.type === 'download');
       if (linkEl.protocol === 'mailto:') {
         const email = linkEl.pathname;
-        linkEl.removeAttribute('target');
         linkEl.className = 'email-link';
         const address = document.createElement('div');
         address.className = 'description';
@@ -93,6 +104,15 @@ class LinkPageApp {
         linksEl.appendChild(linkEl);
       }
     });
+  }
+
+  configureLink(anchor, url, download) {
+    anchor.href = url;
+    if (anchor.protocol !== 'mailto:') {
+      anchor.target = '_blank';
+      anchor.rel = 'noopener noreferrer';
+    }
+    if (download) anchor.setAttribute('download', '');
   }
 
   init() {

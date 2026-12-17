@@ -56,20 +56,13 @@ export default {
       color: "#EA4335"
     },
     {
-      name: "Resume (日本語)",
-      url: "https://rayrepo.com/resume/resume-ja.pdf",
-      icon: "mdi:download",
-      description: "日本語の履歴書を開く",
-      color: "#4CAF50",
-      type: "download"
-    },
-    {
-      name: "Resume (English)",
-      url: "https://rayrepo.com/resume/resume-en.pdf",
-      icon: "mdi:download",
-      description: "Open my English resume",
-      color: "#FF6B6B",
-      type: "download"
+      name: "Resume",
+      icon: "mdi:file-document-outline",
+      color: "#EA4335",
+      downloads: [
+        { name: "日本語", url: "https://rayrepo.com/resume/resume-ja.pdf" },
+        { name: "English", url: "https://rayrepo.com/resume/resume-en.pdf" }
+      ]
     }
   ],
   

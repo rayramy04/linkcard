@@ -249,7 +249,21 @@ main > * { border: none !important; margin: 0 !important; }
   text-decoration: none;
 }
 
-.email-card button {
+.download-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.download-actions a {
+  flex: 1;
+  min-width: 5rem;
+  text-align: center;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.email-card button,
+.download-actions a {
   margin: 0;
   padding: 0.6rem 0.8rem;
   font-size: 0.9rem;
@@ -257,6 +271,11 @@ main > * { border: none !important; margin: 0 !important; }
   background: #f5f6f8;
   border: 1px solid #d0d5dd;
   border-radius: 8px;
+}
+
+.download-actions a:hover,
+.email-card button:hover {
+  background: #e8ecf2;
 }
 
 /* Download link card styling */
@@ -340,5 +359,17 @@ main > * { border: none !important; margin: 0 !important; }
   .profile-section h1 { font-size: 2rem; }
   .profile-section img { width: 120px; height: 120px; }
   .link-card { padding: 0.875rem 1rem; }
+  .email-card, .email-link { gap: 0.5rem; }
+  .email-card .icon { width: 1.5rem; }
   .about-section { padding: 1.25rem; }
+}
+@media (max-width: 440px) {
+  .link-card-download { flex-wrap: wrap; gap: 0.5rem; }
+  .download-actions { width: 100%; }
+}
+
+@media (max-width: 360px) {
+  .email-card { flex-wrap: wrap; }
+  .email-link { flex-basis: 100%; }
+  .email-card button { width: 100%; }
 }

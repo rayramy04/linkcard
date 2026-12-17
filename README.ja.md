@@ -89,7 +89,7 @@ export default {
 
 ### 履歴書のPDF
 
-`src/config.js` の各履歴書カードの `url` に、公開PDFのURL（例 `https://rayrepo.com/resume/resume-ja.pdf`）を指定します。PDFを同梱する場合は `src/assets/` に置き、`./assets/resume-ja.pdf` のような相対パスを指定します。言語ごとに選べます。
+`src/config.js` のResumeカードの `downloads` 配列にある各言語の `url` に、公開PDFのURL（例 `https://rayrepo.com/resume/resume-ja.pdf`）を指定します。PDFを同梱する場合は `src/assets/` に置き、`./assets/resume-ja.pdf` のような相対パスを指定します。言語ごとに選べます。
 
 ### アイコンの探し方
 
